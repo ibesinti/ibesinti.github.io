@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docking molecular de l’abyssinona V contra el virus de la varicel·la</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f6f8;
+    --card: #ffffff;
+    --ink: #14263a;
+    --muted: #51657a;
+    --protein: #3f4fb5;   /* proteïna diana */
+    --ligand: #d98b1f;    /* fàrmac / compost */
+    --line: #d5dee6;
+    --head: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  /* Títol */
+  .titol {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 2rem;
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+  section + section { margin-top: 2.5rem; }
+
+  h2 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 3px solid var(--protein);
+  }
+  #funcio h2 { border-bottom-color: var(--ligand); }
+
+  h3 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 1.5rem 0 .4rem;
+    color: var(--protein);
+  }
+  p { margin: 0 0 .8rem; max-width: 80ch; }
+
+  /* Elements i eines: text simple, sense caixes */
+  dl { margin: 0 0 1rem; }
+  .item { margin: 0 0 .5rem; }
+  dt, dd { display: inline; margin: 0; }
+  dt { font-family: var(--head); font-weight: 700; }
+  dt::after { content: ": "; }
+  .item.virus dt { color: var(--ink); }
+  .item.diana dt { color: var(--protein); }
+  .item.farmac dt { color: var(--ligand); }
+
+  .tools { margin: 0 0 1rem; }
+  .tool { margin: 0 0 .5rem; max-width: 80ch; }
+  .tool strong { font-family: var(--head); }
+  .tool strong::after { content: ": "; }
+
+  /* Passos: llista simple */
+  ol.passos { margin: .6rem 0 1rem; padding-left: 1.2rem; max-width: 80ch; }
+  ol.passos li { margin: 0 0 .4rem; padding-left: .2rem; }
+  ol.passos li::marker { color: var(--ligand); }
+  ol.passos b { font-family: var(--head); }
+
+  .resum p { margin-top: 1rem; }
+
+  a:focus-visible, :focus-visible { outline: 3px solid var(--ligand); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 520px) { body { font-size: 1.05rem; } }
+</style>
+</head>
+<body>
+
+<main>
+
+  <h1 class="titol">Docking molecular de l’abyssinona V contra el virus de la varicel·la</h1>
+
+  <section id="objectiu">
+    <h2>Objectiu del projecte</h2>
+    <p>Aquest projecte té com a objectiu aplicar el docking molecular per analitzar com s’uneixen una proteïna diana i un fàrmac o compost candidat, centrant-nos en el virus de la varicel·la. En aquest plantejament, cada element té un paper clar i fàcil d’entendre:</p>
+
+    <dl>
+      <div class="item virus">
+        <dt>El virus de la varicel·la</dt>
+        <dd>És l’agent que causa la malaltia i que necessita fer certs processos dins de la cèl·lula per multiplicar-se.</dd>
+      </div>
+      <div class="item diana">
+        <dt>La proteïna diana</dt>
+        <dd>És una proteïna concreta del mateix virus que és important per al seu funcionament o replicació. És la zona o peça que estudiem com a punt d’acció.</dd>
+      </div>
+      <div class="item farmac">
+        <dt>El fàrmac / compost candidat</dt>
+        <dd>És la molècula que provem per veure si es pot unir a aquesta proteïna diana i alterar o frenar la seva activitat. En aquest cas, prenem com a referència un compost natural de l’article científic, l’abyssinona V.</dd>
+      </div>
+    </dl>
+
+    <p>Mitjançant el docking molecular, simulem per ordinador diferents posicions i formes de l’abyssinona V a prop de la proteïna diana per observar com s’uneixen, quina orientació prenen i com de favorable és aquesta unió.</p>
+
+    <p>Per fer aquesta feina utilitzarem eines complementàries:</p>
+    <div class="tools">
+      <div class="tool"><strong>Open Babel</strong><span>Ens serveix per preparar, netejar i convertir els fitxers de les molècules als formats adequats per poder-hi treballar sense errors.</span></div>
+      <div class="tool"><strong>ChimeraX</strong><span>Ens permet visualitzar en 3D la proteïna i la molècula, comprovar com encaixen en l’espai i observar amb claredat els punts d’unió entre totes dues.</span></div>
+    </div>
+
+    <div class="resum">
+      <p>En resum, es tracta d’entendre de manera pràctica i visual com una molècula d’origen natural, com l’abyssinona V, s’apropa i s’acobla a una proteïna clau del virus de la varicel·la fent servir eines d’anàlisi molecular.</p>
+    </div>
+  </section>
+
+  <section id="funcio">
+    <h2>La funció de la varicel·la</h2>
+
+    <h3>1. Què fa el virus de la varicel·la a nivell molecular</h3>
+    <p>A escala molecular, el virus de la varicel·la és un paquet d’instruccions genètiques (ADN) envoltat de proteïnes i d’una coberta exterior. Per si sol no pot fer còpies d’ell mateix: necessita entrar dins d’una cèl·lula del nostre cos i aprofitar la seva maquinària.</p>
+    <p>El procés bàsic segueix aquests passos:</p>
+    <ol class="passos">
+      <li><b>Entrada a la cèl·lula:</b> les proteïnes de la superfície del virus reconeixen la cèl·lula humana i s’hi uneixen per poder-hi entrar.</li>
+      <li><b>Alliberament de les instruccions:</b> un cop a dins, el virus deixa anar el seu ADN, que conté la informació necessària per fabricar nous virus.</li>
+      <li><b>Producció de peces virals:</b> la cèl·lula llegeix aquestes instruccions i comença a fabricar proteïnes del virus. Algunes serveixen per copiar l’ADN i d’altres per formar l’estructura dels nous virus.</li>
+      <li><b>Còpia de l’ADN i muntatge:</b> es fan noves còpies de l’ADN viral, s’introdueixen dins les noves cobertes i els virus ja formats surten de la cèl·lula per infectar-ne d’altres.</li>
+    </ol>
+
+    <h3>2. Per què és tan important la reproducció del virus</h3>
+    <p>La reproducció (o replicació) del virus és el motor de la malaltia:</p>
+    <p>Si el virus es reprodueix molt i ràpidament, es generen moltes més partícules virals que infecten més cèl·lules i provoquen els símptomes de la varicel·la.</p>
+    <p>Si aconseguim frenar o dificultar aquesta reproducció, el virus té molt més difícil estendre’s per l’organisme i el sistema immunitari guanya avantatge per controlar-lo.</p>
+    <p>Per això, en molts estudis de fàrmacs antivirals es busca interferir en algun pas clau de com el virus fabrica les seves peces o copia el seu material genètic.</p>
+
+    <h3>3. Què fa la proteïna diana i per què és important</h3>
+    <p>En el nostre projecte treballem amb la <strong>Thymidine kinase</strong> del virus com a proteïna diana.</p>
+    <p><strong>Quina és la seva funció?</strong> És un enzim que ajuda a preparar peces químiques bàsiques (nucleòtids) que el virus necessita per construir i copiar el seu ADN. Dit d’una manera senzilla, actua com una peça col·laboradora que facilita el material necessari per fabricar nou ADN viral.</p>
+    <p><strong>Per què és important?</strong> Perquè sense prou material per copiar el seu ADN, la reproducció del virus es fa més lenta o difícil. A més, és una proteïna pròpia del virus, fet que la converteix en un punt d’estudi molt interessant per observar com s’hi uneix una molècula candidata (com l’abyssinona V) a la seva zona activa.</p>
+
+    <h3>4. Com encaixa tot amb el docking i el fàrmac</h3>
+    <p>Quan simulem amb docking molecular com s’uneix l’abyssinona V a aquesta proteïna diana, el que volem veure és si aquesta molècula natural pot acoblar-se bé en una zona important de la proteïna. Si una molècula s’uneix a una proteïna clau i n’altera el funcionament normal, pot dificultar un pas útil perquè el virus es pugui reproduir.</p>
+  </section>
+
+</main>
+
+</body>
+</html>
+
